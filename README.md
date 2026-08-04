@@ -10,29 +10,29 @@ The simulator resolves fights turn by turn using only the documented abilities o
 
 ```
          ┌──────────────┐
-         │  Character DB │  ← SQLite + FAISS semantic index
+         │  Character DB│  ← SQLite + FAISS semantic index
          └──────┬───────┘
                 │
     ┌───────────▼───────────┐
-    │    Session Setup       │  Resolve names → Load cores → Build combat personalities
-    │    + Context Caching   │  Create Gemini CachedContent per fighter (full ability sheet)
+    │    Session Setup      │  Resolve names → Load cores → Build combat personalities
+    │    + Context Caching  │  Create Gemini CachedContent per fighter (full ability sheet)
     └───────────┬───────────┘
                 │
     ┌───────────▼───────────┐    
-    │      Turn Loop         │   
-    │                        │   
-    │  ┌────────┬────────┐   │   Fighter A and B decide in parallel
-    │  │Fighter │Fighter │   │   (neither sees the other's choice)
-    │  │Agent A │Agent B │   │   
-    │  └────┬───┴───┬────┘   │   
-    │       └───┬───┘        │   
-    │    ┌──────▼──────┐     │   Resolver determines what actually happened
-    │    │  Resolver    │     │   (ability interactions, state changes)
-    │    └──────┬──────┘     │   
-    │    ┌──────▼──────┐     │   Prose agent narrates (overlaps with next turn)
-    │    │  Prose Agent │     │   
-    │    └─────────────┘     │   
-    └────────────────────────┘
+    │      Turn Loop        │   
+    │                       │   
+    │  ┌────────┬────────┐  │   Fighter A and B decide in parallel
+    │  │Fighter │Fighter │  │   (neither sees the other's choice)
+    │  │Agent A │Agent B │  │   
+    │  └────┬───┴───┬────┘  │   
+    │       └───┬───┘       │   
+    │    ┌──────▼──────┐    │   Resolver determines what actually happened
+    │    │  Resolver   │    │   (ability interactions, state changes)
+    │    └──────┬──────┘    │   
+    │    ┌──────▼──────┐    │   Prose agent narrates (overlaps with next turn)
+    │    │  Prose Agent│    │   
+    │    └─────────────┘    │   
+    └───────────────────────┘
 ```
 
 Each agent is powered by **Gemini 3.5 Flash** with structured output schemas (Pydantic) and function calling for ability retrieval.
