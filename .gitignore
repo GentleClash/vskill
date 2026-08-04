@@ -17,7 +17,6 @@ data/faiss_id_map.json
 
 # Large raw or cleaned datasets / archives
 assets/*.json
-assets/*.zip
 
 # Python caches and compilation files
 __pycache__/
