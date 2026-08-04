@@ -1,0 +1,32 @@
+# Environment variables
+.env
+
+# Virtual Environments
+vskill-venv/
+vskill-env/
+env/
+venv/
+.venv/
+
+# Large local databases and FAISS index files (Too large for GitHub)
+*.db
+*.faiss
+data/*.db
+data/*.faiss
+data/faiss_id_map.json
+
+# Large raw or cleaned datasets / archives
+assets/*.json
+assets/*.zip
+
+# Python caches and compilation files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Local log files
+*.log
+vskill.log
+get_tokens_count.py
